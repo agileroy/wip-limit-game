@@ -82,6 +82,156 @@
           ".validate": false
         }
       }
+    },
+    "fsRooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".validate": "$code.matches(/^[A-Z]{4}$/)",
+        "facilitator": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        },
+        "createdAt": {
+          ".write": "auth != null && root.child('fsRooms').child($code).child('facilitator').val() === auth.uid",
+          ".validate": "newData.isNumber()"
+        },
+        "status": {
+          ".write": "auth != null && root.child('fsRooms').child($code).child('facilitator').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().matches(/^(lobby|playing|paused|finished)$/)"
+        },
+        "clock": {
+          ".write": "auth != null && root.child('fsRooms').child($code).child('facilitator').val() === auth.uid",
+          "startedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "pausedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "pausedTotal": {
+            ".validate": "newData.isNumber()"
+          },
+          "endedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "participants": {
+          "$uid": {
+            ".write": "auth != null && root.child('fsRooms').child($code).child('facilitator').exists() && (auth.uid === $uid || root.child('fsRooms').child($code).child('facilitator').val() === auth.uid)",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
+            },
+            "joinedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "online": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "teams": {
+          ".write": "auth != null && root.child('fsRooms').child($code).child('facilitator').val() === auth.uid",
+          "$team": {
+            "seats": {
+              "$seat": {
+                ".validate": "$seat.matches(/^[0-4]$/) && newData.isString()"
+              }
+            },
+            "members": {
+              "$uid": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+              }
+            },
+            "observers": {
+              "$uid": {
+                ".validate": "newData.val() === true"
+              }
+            },
+            "doneMs": {
+              ".write": "auth != null && !data.exists() && newData.exists() && data.parent().child('members').child(auth.uid).exists() && root.child('fsRooms').child($code).child('status').val() === 'playing'",
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "manual": {
+              ".validate": "newData.val() === true"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "fsBoards": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('fsRooms').child($code).child('facilitator').val() === auth.uid",
+        "$team": {
+          "pieces": {
+            "$piece": {
+              ".write": "auth != null && data.exists() && newData.exists() && root.child('fsRooms').child($code).child('status').val() === 'playing' && !root.child('fsRooms').child($code).child('teams').child($team).child('doneMs').exists() && root.child('fsRooms').child($code).child('teams').child($team).child('seats').child('' + data.child('owner').val()).val() === auth.uid",
+              ".validate": "newData.hasChildren(['owner', 'x', 'y', 'rot', 'flip', 'shade', 'z'])",
+              "owner": {
+                ".validate": "newData.isNumber() && root.child('fsRooms').child($code).child('teams').child($team).child('seats').child('' + newData.val()).exists()"
+              },
+              "x": {
+                ".validate": "newData.isNumber()"
+              },
+              "y": {
+                ".validate": "newData.isNumber()"
+              },
+              "rot": {
+                ".validate": "newData.isNumber()"
+              },
+              "flip": {
+                ".validate": "newData.isBoolean()"
+              },
+              "shade": {
+                ".validate": "(newData.val() === 'clair' || newData.val() === 'fonce') && (!data.exists() || newData.val() === data.val() || root.child('fsRooms').child($code).child('facilitator').val() === auth.uid)"
+              },
+              "z": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "events": {
+            "$event": {
+              ".write": "auth != null && !data.exists() && root.child('fsRooms').child($code).child('teams').child($team).child('members').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['t', 'type', 'seat'])",
+              "t": {
+                ".validate": "newData.isNumber()"
+              },
+              "type": {
+                ".validate": "newData.isString() && newData.val().matches(/^(give|valid|broken)$/)"
+              },
+              "seat": {
+                ".validate": "newData.isNumber()"
+              },
+              "to": {
+                ".validate": "newData.isNumber()"
+              },
+              "piece": {
+                ".validate": "newData.isString() && newData.val().length <= 4"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
