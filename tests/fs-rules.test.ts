@@ -1,4 +1,4 @@
-// Règles de la section fsRooms / fsBoards : jeu des 5 carrés (dépôt agileroy/jeu-5-carres),
+// Règles de la section fsRooms / fsBoards : jeu des 5 carrés (dépôt agileroy/casse-tetes),
 // qui partage ce projet Firebase. Les sections rooms et csRooms ne sont pas concernées.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

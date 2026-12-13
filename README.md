@@ -49,7 +49,7 @@ npm run dev:emu   # front branché sur les émulateurs
 - `src/room.ts` : synchronisation Firebase Realtime Database (salles, joueurs, actions, tours).
 - `src/ui/` : écrans joueur, table animateur, débrief.
 - `database.rules.json` : règles de sécurité (seul l'animateur fait avancer la partie ; chaque joueur n'écrit que ses propres actions).
-  La section `csRooms` sert au jeu [Une chose à la fois](https://github.com/agileroy/context-switching-game), et les sections `fsRooms` et `fsBoards` au [Jeu des 5 carrés](https://github.com/agileroy/jeu-5-carres), qui partagent ce projet Firebase : ne pas les supprimer.
+  La section `csRooms` sert au jeu [Une chose à la fois](https://github.com/agileroy/context-switching-game), et les sections `fsRooms` et `fsBoards` au [Jeu des 5 carrés](https://github.com/agileroy/casse-tetes), qui partagent ce projet Firebase : ne pas les supprimer.
 - `tests/fs-rules.test.ts` : tests des règles du Jeu des 5 carrés, avec le simulateur de règles `tests/rules-simulator.mjs` (copié de poker-planning). Ils bloquent la publication comme les autres tests.
 
 ## Déploiement
