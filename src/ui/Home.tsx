@@ -49,6 +49,11 @@ export function Home({ uid, initialCode, go }: { uid: string; initialCode?: stri
           Votre brigade doit envoyer un maximum de plats chauds. Mêmes cuisiniers, mêmes recettes : seules les règles de la cuisine
           changent d’un service à l’autre. À la fin, vos propres chiffres raconteront ce qui s’est passé en cuisine.
         </p>
+        <p>
+          <button type="button" className="tuto-btn" data-tuto="video/tuto" data-title="Tuto · Rush en cuisine" data-duration="1 min 30">
+            Voir le tuto vidéo
+          </button>
+        </p>
       </section>
       <div className="layout">
         <div className="main">

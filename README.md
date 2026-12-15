@@ -43,6 +43,10 @@ npm run emulators # dans un autre terminal : émulateurs Auth + Realtime Databas
 npm run dev:emu   # front branché sur les émulateurs
 ```
 
+## Tuto vidéo
+
+Un tuto de 1 min 30 (bouton « Voir le tuto vidéo » sur l'accueil), filmé sur une partie 100 % robots, montre comment animer : créer la salle, compléter la brigade, lancer les trois services, les événements, les débriefs à chaud et le bilan. Fichiers : `public/video/tuto.mp4`, aperçu `.jpg`, sous-titres `.vtt` ; composant `src/tuto-video.js` (rien n'est chargé avant le clic).
+
 ## Architecture
 
 - `src/engine/` : logique pure et testée (dés, changement de contexte, refroidissement, limites, entraide, métriques).
