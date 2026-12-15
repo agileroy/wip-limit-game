@@ -46,11 +46,7 @@ export function Home({ uid, initialCode, go }: { uid: string; initialCode?: stri
         </a>
       </div>
       <section className="hero stack">
-        <h1>
-          Une cuisine, trois services,
-          <br />
-          un seul objectif : des plats chauds.
-        </h1>
+        <h1 className="hero-title">Une cuisine, trois services, un seul objectif&nbsp;: des plats chauds.</h1>
         <p>
           Votre brigade doit envoyer un maximum de plats chauds. Mêmes cuisiniers, mêmes recettes : seules les règles de la cuisine
           changent d’un service à l’autre. À la fin, vos propres chiffres raconteront ce qui s’est passé en cuisine.

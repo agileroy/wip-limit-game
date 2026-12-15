@@ -164,7 +164,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
 .crew-member.done .avatar { background: var(--green); color: #fff; }
 
 /* ---------- Accueil ---------- */
-.hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.03em; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; max-width: 22ch; }
 .hero p { font-size: 18px; line-height: 1.5; color: var(--ink-2); max-width: 760px; }
 .stations { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .station-card {
