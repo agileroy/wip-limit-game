@@ -206,3 +206,13 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
 .ticket-btn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 10px 12px; cursor: pointer; border-radius: 10px; position: relative; }
 .ticket-btn:disabled { cursor: default; }
 .ticket-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Lien vers la boîte à outils, en haut de l'accueil */
+.home-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toolbox-link {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  padding: 6px 10px; border: 1px solid transparent; border-radius: 999px;
+  color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; opacity: .8;
+}
+.toolbox-link:hover, .toolbox-link:focus-visible { opacity: 1; border-color: currentColor; }
+@media (max-width: 560px) { .toolbox-link span { display: none; } .toolbox-link { padding: 8px; } }
