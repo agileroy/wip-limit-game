@@ -5,6 +5,7 @@
     "rooms": {
       "$code": {
         ".read": "auth != null",
+        ".write": "auth != null && !newData.exists() && (data.child('facilitator').val() === auth.uid || data.child('createdAt').val() < now - 2592000000)",
         "facilitator": {
           ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
         },
@@ -40,6 +41,7 @@
     "csRooms": {
       "$code": {
         ".read": "auth != null",
+        ".write": "auth != null && !newData.exists() && (data.child('facilitator').val() === auth.uid || data.child('createdAt').val() < now - 2592000000)",
         "facilitator": {
           ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
         },
@@ -86,6 +88,7 @@
     "fsRooms": {
       "$code": {
         ".read": "auth != null",
+        ".write": "auth != null && !newData.exists() && (data.child('facilitator').val() === auth.uid || data.child('createdAt').val() < now - 2592000000)",
         ".validate": "$code.matches(/^[A-Z]{4}$/)",
         "facilitator": {
           ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
@@ -171,7 +174,7 @@
     "fsBoards": {
       "$code": {
         ".read": "auth != null",
-        ".write": "auth != null && root.child('fsRooms').child($code).child('facilitator').val() === auth.uid",
+        ".write": "auth != null && (root.child('fsRooms').child($code).child('facilitator').val() === auth.uid || (!newData.exists() && root.child('fsRooms').child($code).child('createdAt').val() < now - 2592000000))",
         "$team": {
           "pieces": {
             "$piece": {

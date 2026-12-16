@@ -55,10 +55,16 @@ Un tuto de 1 min 30 (bouton « Voir le tuto vidéo » sur l'accueil), filmé sur
 - `database.rules.json` : règles de sécurité (seul l'animateur fait avancer la partie ; chaque joueur n'écrit que ses propres actions).
   La section `csRooms` sert au jeu [Une chose à la fois](https://github.com/agileroy/context-switching-game), et les sections `fsRooms` et `fsBoards` au [Jeu des 5 carrés](https://github.com/agileroy/casse-tetes), qui partagent ce projet Firebase : ne pas les supprimer.
 - `tests/fs-rules.test.ts` : tests des règles du Jeu des 5 carrés, avec le simulateur de règles `tests/rules-simulator.mjs` (copié de poker-planning). Ils bloquent la publication comme les autres tests.
+- `tests/expiry.test.ts` et `src/expiry.ts` : expiration des salles des trois jeux (voir ci-dessous).
+
+## Expiration des salles
+
+Une salle (`rooms`, `csRooms`, `fsRooms` avec ses `fsBoards`) peut être effacée entièrement par son animateur à tout moment, et par n'importe quel navigateur connecté 30 jours après sa création. Les règles ne permettent toujours pas de lister les salles : le ménage se fait salle par salle, par qui connaît le code. Le navigateur de l'animateur garde la liste des salles qu'il a créées (`cdf-my-rooms`) et efface celles de plus de 30 jours à sa prochaine visite de l'accueil.
 
 ## Déploiement
 
 Chaque push sur `main` lance `.github/workflows/deploy.yml` :
 
-- build + tests, puis publication sur GitHub Pages ;
-- publication des règles de la base si le secret `FIREBASE_SERVICE_ACCOUNT` (clé JSON d'un compte de service du projet `limit-wip-vleroy`) est présent.
+- tests et build (aussi pour chaque pull request, sans rien publier) ;
+- publication des règles de la base si le secret `FIREBASE_SERVICE_ACCOUNT` (clé JSON d'un compte de service du projet `limit-wip-vleroy`) est présent, avec Firebase CLI 15 ;
+- puis seulement publication du site sur GitHub Pages : le nouveau site ne tourne jamais avec les anciennes règles.
