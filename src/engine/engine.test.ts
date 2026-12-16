@@ -171,7 +171,6 @@ describe('partie complète avec des robots', () => {
     const free = { served: avg('free', 'served'), revenue: avg('free', 'revenue'), cycle: avg('free', 'avgCycle'), wip: avg('free', 'avgWip') };
     const limit = { served: avg('limit', 'served'), revenue: avg('limit', 'revenue'), cycle: avg('limit', 'avgCycle'), wip: avg('limit', 'avgWip') };
     const swarm = { served: avg('swarm', 'served'), revenue: avg('swarm', 'revenue'), cycle: avg('swarm', 'avgCycle'), wip: avg('swarm', 'avgWip') };
-    console.log({ free, limit, swarm });
     expect(limit.revenue).toBeGreaterThan(free.revenue);
     expect(limit.cycle).toBeLessThan(free.cycle);
     expect(limit.wip).toBeLessThan(free.wip);
