@@ -14,7 +14,7 @@ const CSS = `
 .tuto-dialog { border: 0; padding: 0; background: transparent; width: min(1100px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
 .tuto-dialog::backdrop { background: rgba(8, 10, 18, .78); }
 .tuto-dialog figure { margin: 0; display: grid; gap: 8px; }
-.tuto-dialog video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; display: block; }
+.tuto-dialog video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; clip-path: inset(0 round 14px); background: #000; display: block; }
 .tuto-dialog figcaption { color: #fff; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 .tuto-dialog button { border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-weight: 600; background: #fff; color: #111; }
 `;
